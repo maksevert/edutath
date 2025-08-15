@@ -1,0 +1,1371 @@
+import React, { useState } from 'react';
+import { 
+  GraduationCap, 
+  Search, 
+  Star, 
+  ArrowRight, 
+  User,
+  Target,
+  TrendingUp,
+  Award,
+  CheckCircle,
+  Play,
+  Quote,
+  Upload,
+  FileText,
+  Download,
+  Eye,
+  X,
+  MapPin,
+  Users,
+  DollarSign,
+  Filter,
+  Menu,
+  Bell,
+  Heart,
+  Share2,
+  ChevronDown,
+  BookOpen,
+  Calendar,
+  Globe
+} from 'lucide-react';
+
+const EduPathApp = () => {
+  const [currentPage, setCurrentPage] = useState('landing');
+  const [user, setUser] = useState(null);
+  const [uploadedFiles, setUploadedFiles] = useState([]);
+
+  // Hook фраза для привлечения внимания
+  const hookPhrase = "Откройте двери в американские университеты с 92% гарантией поступления";
+
+  // Информация о платформе (блок "Почему я - о себе")
+  const aboutPlatform = {
+    title: "Почему EduPath - лучший выбор для поступления",
+    story: "Мы помогли 2,500+ студентам поступить в топовые американские университеты с максимальным покрытием стипендий. Наша AI-платформа анализирует ваш профиль и находит идеальные совпадения с вероятностью поступления 92%."
+  };
+
+  // Демо версия road map поступления
+  const roadMapSteps = [
+    {
+      step: 1,
+      title: "Анализ профиля",
+      description: "AI оценивает ваши академические достижения",
+      icon: User,
+      color: "blue"
+    },
+    {
+      step: 2,
+      title: "Подбор университетов", 
+      description: "Умный алгоритм находит идеальные совпадения",
+      icon: Target,
+      color: "green"
+    },
+    {
+      step: 3,
+      title: "Подача документов",
+      description: "Помощь в подготовке и подаче заявлений",
+      icon: FileText,
+      color: "purple"
+    },
+    {
+      step: 4,
+      title: "Получение стипендий",
+      description: "Максимизация финансовой поддержки",
+      icon: Award,
+      color: "yellow"
+    }
+  ];
+
+  // Кейсы/отзывы студентов
+  const studentCases = [
+    {
+      id: 1,
+      name: "Алина Карим",
+      university: "MIT",
+      program: "Computer Science",
+      scholarship: "85%",
+      story: "EduPath помог мне найти университет мечты с почти полным покрытием стипендии. Без их AI-анализа я бы никогда не подумала подавать в MIT.",
+      image: "https://images.unsplash.com/photo-1494790108755-2616b612b5bb?w=80&h=80&fit=crop&crop=face",
+      country: "🇰🇿"
+    },
+    {
+      id: 2, 
+      name: "Самир Раджабов",
+      university: "Stanford",
+      program: "Business Administration",
+      scholarship: "70%",
+      story: "Платформа показала мне университеты, о которых я даже не слышал. Теперь учусь в Stanford с отличной стипендией!",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+      country: "🇹🇯"
+    },
+    {
+      id: 3,
+      name: "Анна Волкова", 
+      university: "UC Berkeley",
+      program: "Data Science",
+      scholarship: "90%",
+      story: "AI-рекомендации EduPath были настолько точными, что я поступила в первый же университет из списка!",
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      country: "🇷🇺"
+    }
+  ];
+
+  // Информация о платформе для заполнения анкеты
+  const platformInfo = {
+    title: "Что нужно для начала работы",
+    description: "Заполните простую анкету, и наш AI создаст персональный план поступления",
+    features: [
+      "Академическая информация (GPA, специальность)",
+      "Результаты тестов (TOEFL, IELTS, SAT/GRE)",
+      "Внеучебный опыт и достижения",
+      "Предпочтения по локации и программам"
+    ]
+  };
+
+  const LandingPage = () => (
+    <div className="min-h-screen bg-white">
+      {/* Навигация в стиле Niche */}
+      <nav className="bg-white shadow-sm border-b-2 border-gray-100 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-700 rounded-lg flex items-center justify-center shadow-lg">
+                <GraduationCap className="h-6 w-6 text-white" />
+              </div>
+              <span className="text-2xl font-bold text-gray-900 tracking-tight">EduPath</span>
+            </div>
+            
+            <div className="hidden lg:flex items-center space-x-8">
+              <div className="flex items-center space-x-6">
+                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                  Университеты
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                  Рейтинги
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                  Стипендии
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" className="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group">
+                  Отзывы
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-4">
+              <button 
+                onClick={() => setCurrentPage('login')}
+                className="text-gray-700 hover:text-blue-600 font-medium transition-colors px-4 py-2 rounded-lg hover:bg-gray-50"
+              >
+                Вход
+              </button>
+              <button 
+                onClick={() => setCurrentPage('register')}
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              >
+                Начать поиск
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero секция в стиле Niche */}
+      <section className="relative bg-gradient-to-br from-blue-50 via-white to-purple-50 overflow-hidden min-h-[90vh] flex items-center">
+        {/* Animated background shapes */}
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+          <div className="absolute top-40 right-20 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse animation-delay-2000"></div>
+          <div className="absolute bottom-20 left-1/3 w-80 h-80 bg-indigo-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse animation-delay-4000"></div>
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              {/* Trust indicators */}
+              <div className="flex items-center space-x-4 text-sm">
+                <div className="flex items-center space-x-1">
+                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                </div>
+                <span className="text-gray-600 font-medium">4.9/5 от 12,500+ студентов</span>
+              </div>
+
+              <div className="space-y-4">
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-none tracking-tight">
+                  <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    Откройте двери
+                  </span>
+                  <br />
+                  <span className="text-gray-900">в американские</span>
+                  <br />
+                  <span className="text-gray-900">университеты</span>
+                </h1>
+                <div className="flex items-center space-x-3">
+                  <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+                    92% гарантия поступления
+                  </div>
+                  <div className="bg-white border-2 border-blue-200 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+                    AI-анализ бесплатно
+                  </div>
+                </div>
+              </div>
+              
+              <p className="text-xl text-gray-600 leading-relaxed max-w-2xl">
+                AI-платформа для поступления в американские университеты с максимальным покрытием стипендий
+              </p>
+              
+              {/* Niche-style search bar */}
+              <div className="space-y-4">
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
+                    <Search className="h-6 w-6 text-gray-400" />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Найти университеты, программы, специальности..."
+                    className="block w-full pl-16 pr-6 py-5 text-lg border-2 border-gray-200 rounded-2xl bg-white shadow-lg focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                  />
+                  <div className="absolute inset-y-0 right-0 pr-6 flex items-center">
+                    <button className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-300">
+                      Найти
+                    </button>
+                  </div>
+                </div>
+                
+                {/* Popular searches */}
+                <div className="flex flex-wrap gap-2">
+                  <span className="text-sm text-gray-500">Популярные:</span>
+                  {['MIT', 'Stanford', 'Computer Science', 'Стипендии'].map((tag, index) => (
+                    <button key={index} className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm transition-colors">
+                      {tag}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button 
+                  onClick={() => setCurrentPage('register')}
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-bold text-lg inline-flex items-center justify-center space-x-3 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+                >
+                  <span>Бесплатный анализ профиля</span>
+                  <ArrowRight className="h-5 w-5" />
+                </button>
+                <button className="border-2 border-gray-300 hover:border-gray-400 text-gray-700 px-8 py-4 rounded-2xl font-semibold inline-flex items-center justify-center space-x-3 transition-all duration-300 hover:bg-gray-50">
+                  <Play className="h-5 w-5" />
+                  <span>Смотреть видео</span>
+                </button>
+              </div>
+            </div>
+            
+            {/* Hero image section with Niche-style cards */}
+            <div className="relative">
+              <div className="relative z-10">
+                {/* Main university card */}
+                <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                  <img 
+                    src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=600&h=300&fit=crop" 
+                    alt="MIT Campus" 
+                    className="w-full h-48 object-cover"
+                  />
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="font-bold text-xl text-gray-900">MIT</h3>
+                      <div className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold">A+</div>
+                    </div>
+                    <div className="flex items-center space-x-1 mb-2">
+                      {[1,2,3,4,5].map(i => (
+                        <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                      ))}
+                      <span className="text-sm text-gray-600 ml-2">4.9 (1,284)</span>
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600 mb-3">
+                      <MapPin className="h-4 w-4 mr-1" />
+                      Cambridge, MA
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <div className="text-gray-500">Поступление</div>
+                        <div className="font-semibold">7%</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500">Студенты</div>
+                        <div className="font-semibold">11,858</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating success card */}
+                <div className="absolute -top-6 -left-8 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 transform -rotate-6 hover:rotate-0 transition-transform duration-500">
+                  <div className="flex items-center space-x-3">
+                    <img 
+                      src="https://images.unsplash.com/photo-1494790108755-2616b612b5bb?w=60&h=60&fit=crop&crop=face" 
+                      alt="Student" 
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="font-semibold text-sm">Алина К.</div>
+                      <div className="text-xs text-gray-600">Поступила в MIT</div>
+                      <div className="text-xs text-green-600 font-semibold">Стипендия $185k</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating statistics card */}
+                <div className="absolute -bottom-4 -right-6 bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-2xl shadow-xl p-4 transform rotate-6 hover:rotate-0 transition-transform duration-500">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold">2,500+</div>
+                    <div className="text-sm opacity-90">Успешных поступлений</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats section в стиле Niche */}
+      <section className="py-16 bg-gradient-to-r from-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { number: "2,500+", label: "Успешных поступлений", icon: Users, color: "blue" },
+              { number: "92%", label: "Процент поступления", icon: Target, color: "green" },
+              { number: "$12.5M", label: "Получено стипендий", icon: DollarSign, color: "purple" },
+              { number: "500+", label: "Университетов-партнеров", icon: Globe, color: "orange" }
+            ].map((stat, index) => {
+              const IconComponent = stat.icon;
+              const colorClasses = {
+                blue: 'from-blue-500 to-blue-600',
+                green: 'from-green-500 to-green-600',
+                purple: 'from-purple-500 to-purple-600',
+                orange: 'from-orange-500 to-orange-600'
+              };
+              
+              return (
+                <div key={index} className="text-center group">
+                  <div className={`w-16 h-16 bg-gradient-to-br ${colorClasses[stat.color]} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <IconComponent className="h-8 w-8 text-white" />
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900 mb-2">{stat.number}</div>
+                  <div className="text-gray-600 font-medium">{stat.label}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* About Platform section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="space-y-6">
+                <div className="inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+                  <Award className="h-4 w-4 mr-2" />
+                  Почему выбирают EduPath
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                  {aboutPlatform.title}
+                </h2>
+                <p className="text-xl text-gray-600 leading-relaxed">
+                  {aboutPlatform.story}
+                </p>
+                
+                {/* Feature highlights */}
+                <div className="space-y-4">
+                  {[
+                    "AI-анализ профиля за 5 минут",
+                    "Персональные рекомендации университетов",
+                    "Помощь в получении максимальных стипендий",
+                    "Поддержка на всех этапах поступления"
+                  ].map((feature, index) => (
+                    <div key={index} className="flex items-start space-x-3">
+                      <div className="w-6 h-6 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mt-0.5">
+                        <CheckCircle className="h-4 w-4 text-white" />
+                      </div>
+                      <span className="text-gray-700 font-medium">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <button 
+                  onClick={() => setCurrentPage('register')}
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-bold inline-flex items-center space-x-3 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                >
+                  <span>Начать бесплатно</span>
+                  <ArrowRight className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+            
+            {/* Visual process representation */}
+            <div className="relative">
+              <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 shadow-xl border border-gray-200">
+                <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Как мы работаем</h3>
+                <div className="space-y-6">
+                  {roadMapSteps.map((step, index) => {
+                    const IconComponent = step.icon;
+                    const colorClasses = {
+                      blue: 'from-blue-500 to-blue-600',
+                      green: 'from-green-500 to-green-600',
+                      purple: 'from-purple-500 to-purple-600',
+                      yellow: 'from-yellow-500 to-yellow-600'
+                    };
+                    
+                    return (
+                      <div key={index} className="flex items-start space-x-4 group">
+                        <div className={`w-14 h-14 bg-gradient-to-br ${colorClasses[step.color]} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                          <IconComponent className="h-7 w-7 text-white" />
+                        </div>
+                        <div className="flex-1 pt-2">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <span className="text-sm font-bold text-gray-500">ШАГ {step.step}</span>
+                          </div>
+                          <h4 className="font-bold text-gray-900 mb-1 text-lg">{step.title}</h4>
+                          <p className="text-gray-600 leading-relaxed">{step.description}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Roadmap section */}
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center bg-white text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4 shadow-sm">
+              <Target className="h-4 w-4 mr-2" />
+              Пошаговый план
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Пошаговый план поступления
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Наш AI создает персональную roadmap для каждого студента, учитывая индивидуальные особенности и цели
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {roadMapSteps.map((step, index) => {
+              const IconComponent = step.icon;
+              const colorClasses = {
+                blue: 'from-blue-500 to-blue-600',
+                green: 'from-green-500 to-green-600',
+                purple: 'from-purple-500 to-purple-600',
+                yellow: 'from-yellow-500 to-yellow-600'
+              };
+              
+              return (
+                <div key={index} className="group relative">
+                  {/* Connection line */}
+                  {index < roadMapSteps.length - 1 && (
+                    <div className="hidden lg:block absolute top-10 left-full w-8 h-0.5 bg-gradient-to-r from-gray-300 to-gray-400 z-0"></div>
+                  )}
+                  
+                  <div className="relative bg-white rounded-3xl p-8 text-center shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 group">
+                    <div className={`w-20 h-20 bg-gradient-to-br ${colorClasses[step.color]} rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl group-hover:scale-110 transition-transform duration-500`}>
+                      <IconComponent className="h-10 w-10 text-white" />
+                    </div>
+                    <div className="text-sm font-bold text-gray-500 mb-2 uppercase tracking-wider">ШАГ {step.step}</div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">{step.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{step.description}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Platform info section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="relative">
+              <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-8 shadow-xl border border-gray-200">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                  {platformInfo.title}
+                </h3>
+                <p className="text-gray-600 mb-6 leading-relaxed text-lg">
+                  {platformInfo.description}
+                </p>
+                <div className="space-y-4">
+                  {platformInfo.features.map((feature, index) => (
+                    <div key={index} className="flex items-start space-x-3">
+                      <div className="w-6 h-6 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mt-0.5">
+                        <CheckCircle className="h-4 w-4 text-white" />
+                      </div>
+                      <span className="text-gray-700 leading-relaxed font-medium">{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            
+            <div className="space-y-8">
+              <div>
+                <div className="inline-flex items-center bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Бесплатный старт
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                  Начните с бесплатного анализа
+                </h2>
+                <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                  Потратьте 5 минут на заполнение анкеты и получите персональные рекомендации от нашего AI
+                </p>
+              </div>
+              
+              <div className="space-y-6">
+                {[
+                  { step: 1, text: "Заполните академический профиль", color: "blue" },
+                  { step: 2, text: "Получите анализ и рекомендации", color: "purple" }, 
+                  { step: 3, text: "Подавайте в подходящие университеты", color: "green" }
+                ].map((item, index) => {
+                  const colorClasses = {
+                    blue: 'from-blue-500 to-blue-600',
+                    purple: 'from-purple-500 to-purple-600',
+                    green: 'from-green-500 to-green-600'
+                  };
+                  
+                  return (
+                    <div key={index} className="flex items-center space-x-4">
+                      <div className={`w-12 h-12 bg-gradient-to-br ${colorClasses[item.color]} rounded-2xl flex items-center justify-center text-white font-bold shadow-lg`}>
+                        {item.step}
+                      </div>
+                      <span className="text-gray-700 font-semibold text-lg">{item.text}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              
+              <button 
+                onClick={() => setCurrentPage('register')}
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-2xl font-bold text-lg inline-flex items-center space-x-3 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+              >
+                <span>Создать профиль бесплатно</span>
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Success stories в стиле Niche */}
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center bg-white text-purple-700 px-4 py-2 rounded-full text-sm font-semibold mb-4 shadow-sm">
+              <Quote className="h-4 w-4 mr-2" />
+              Истории успеха
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Истории успеха наших студентов
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Реальные результаты от студентов из СНГ, которые уже учатся в американских университетах
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-3 gap-8">
+            {studentCases.map((student) => (
+              <div key={student.id} className="group">
+                <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 relative overflow-hidden">
+                  {/* Background decoration */}
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full -mr-10 -mt-10 opacity-20"></div>
+                  
+                  <div className="relative z-10">
+                    <div className="flex items-center space-x-4 mb-6">
+                      <div className="relative">
+                        <img 
+                          src={student.image} 
+                          alt={student.name}
+                          className="w-16 h-16 rounded-2xl object-cover shadow-lg"
+                        />
+                        <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                          <span className="text-sm">{student.country}</span>
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-gray-900 text-lg">{student.name}</h3>
+                        <p className="text-blue-600 font-semibold">{student.university}</p>
+                        <p className="text-sm text-gray-600">{student.program}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="mb-6">
+                      <div className="inline-flex items-center bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-2xl text-sm font-bold shadow-lg">
+                        <Award className="h-4 w-4 mr-2" />
+                        {student.scholarship} стипендия
+                      </div>
+                    </div>
+                    
+                    <blockquote className="text-gray-700 leading-relaxed mb-6 text-lg">
+                      "{student.story}"
+                    </blockquote>
+                    
+                    {/* Rating */}
+                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                      <div className="flex items-center">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star 
+                            key={star}
+                            className="h-5 w-5 text-yellow-400 fill-current"
+                          />
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-500 font-medium">Verified Student</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA section */}
+      <section className="py-20 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-700 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full opacity-5 -ml-48 -mt-48"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full opacity-5 -mr-48 -mb-48"></div>
+        </div>
+        
+        <div className="relative max-w-4xl mx-auto px-4 text-center">
+          <div className="space-y-8">
+            <div className="inline-flex items-center bg-white/10 text-white px-4 py-2 rounded-full text-sm font-semibold backdrop-blur-sm">
+              <GraduationCap className="h-4 w-4 mr-2" />
+              Присоединяйтесь к 2,500+ студентам
+            </div>
+            
+            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+              Начните поиск университета
+              <br />
+              <span className="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+                прямо сейчас
+              </span>
+            </h2>
+            
+            <p className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+              Присоединяйтесь к 2,500+ студентам, которые уже поступили в американские университеты с нашей помощью
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button 
+                onClick={() => setCurrentPage('register')}
+                className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-bold text-lg inline-flex items-center justify-center space-x-3 hover:bg-gray-50 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+              >
+                <span>Создать бесплатный профиль</span>
+                <ArrowRight className="h-5 w-5" />
+              </button>
+              <button className="border-2 border-white/30 text-white px-8 py-4 rounded-2xl font-semibold inline-flex items-center justify-center space-x-3 hover:bg-white/10 transition-all duration-300 backdrop-blur-sm">
+                <Play className="h-5 w-5" />
+                <span>Посмотреть демо</span>
+              </button>
+            </div>
+            
+            {/* Trust indicators */}
+            <div className="flex items-center justify-center space-x-8 text-white/80 text-sm">
+              <div className="flex items-center space-x-1">
+                <CheckCircle className="h-4 w-4" />
+                <span>Бесплатная регистрация</span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <CheckCircle className="h-4 w-4" />
+                <span>Без скрытых платежей</span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <CheckCircle className="h-4 w-4" />
+                <span>92% успешных поступлений</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer в стиле Niche */}
+      <footer className="bg-gray-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8 mb-12">
+            <div className="space-y-6">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-700 rounded-lg flex items-center justify-center">
+                  <GraduationCap className="h-6 w-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold">EduPath</span>
+              </div>
+              <p className="text-gray-300 leading-relaxed">
+                AI-платформа для поступления в американские университеты с максимальным покрытием стипендий
+              </p>
+              <div className="flex space-x-4">
+                {['facebook', 'twitter', 'linkedin', 'instagram'].map((social) => (
+                  <div key={social} className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors cursor-pointer">
+                    <div className="w-5 h-5 bg-gray-400 rounded"></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="font-bold mb-6 text-lg">Для студентов</h3>
+              <ul className="space-y-3 text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Поиск университетов</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Рейтинги</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Стипендии</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Отзывы</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Калькулятор стоимости</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-bold mb-6 text-lg">Ресурсы</h3>
+              <ul className="space-y-3 text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Гид по поступлению</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Подготовка к тестам</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Визовая поддержка</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Блог</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Вебинары</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-bold mb-6 text-lg">Компания</h3>
+              <ul className="space-y-3 text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">О нас</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Контакты</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Карьера</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Пресс-центр</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Политика конфиденциальности</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 pt-8">
+            <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+              <div className="text-gray-400">
+                © 2025 EduPath. Все права защищены. Ваш путь к американскому образованию.
+              </div>
+              <div className="flex items-center space-x-6 text-sm text-gray-400">
+                <a href="#" className="hover:text-white transition-colors">Условия использования</a>
+                <a href="#" className="hover:text-white transition-colors">Политика конфиденциальности</a>
+                <a href="#" className="hover:text-white transition-colors">Поддержка</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+
+  const RegisterPage = () => {
+    const [formData, setFormData] = useState({
+      firstName: '',
+      lastName: '',
+      email: '',
+      password: '',
+      country: '',
+      currentEducation: ''
+    });
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      if (!formData.firstName || !formData.lastName || !formData.email || !formData.password) {
+        alert('Пожалуйста, заполните все обязательные поля');
+        return;
+      }
+      
+      setUser({ 
+        name: formData.firstName + ' ' + formData.lastName, 
+        email: formData.email 
+      });
+      setCurrentPage('profile');
+    };
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-50 flex items-center justify-center py-12 px-4">
+        <div className="max-w-md w-full">
+          <button 
+            onClick={() => setCurrentPage('landing')}
+            className="flex items-center text-gray-600 hover:text-gray-900 mb-8 transition-colors group"
+          >
+            <ArrowRight className="h-4 w-4 mr-2 rotate-180 group-hover:-translate-x-1 transition-transform" />
+            Вернуться на главную
+          </button>
+          
+          <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 p-8">
+            <div className="text-center mb-8">
+              <div className="flex items-center justify-center space-x-3 mb-6">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+                  <GraduationCap className="h-7 w-7 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-gray-900">EduPath</span>
+              </div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">Создать профиль</h2>
+              <p className="text-gray-600">Начните поиск университета мечты</p>
+            </div>
+            
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Имя *
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.firstName}
+                    onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Фамилия *
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.lastName}
+                    onChange={(e) => setFormData({...formData, lastName: e.target.value})}
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Email *
+                </label>
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                  required
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Пароль *
+                </label>
+                <input
+                  type="password"
+                  value={formData.password}
+                  onChange={(e) => setFormData({...formData, password: e.target.value})}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                  required
+                />
+              </div>
+              
+              <button
+                type="submit"
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+              >
+                Создать профиль
+              </button>
+            </form>
+            
+            <div className="mt-6 text-center">
+              <span className="text-gray-600">Уже есть аккаунт? </span>
+              <button 
+                onClick={() => setCurrentPage('login')}
+                className="text-blue-600 hover:text-blue-700 font-semibold transition-colors"
+              >
+                Войти
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const LoginPage = () => {
+    const [loginData, setLoginData] = useState({
+      email: '',
+      password: ''
+    });
+
+    const handleLogin = (e) => {
+      e.preventDefault();
+      
+      if (!loginData.email || !loginData.password) {
+        alert('Пожалуйста, заполните все поля');
+        return;
+      }
+      
+      setUser({ name: 'Алексей Иванов', email: loginData.email });
+      setCurrentPage('profile');
+    };
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-50 flex items-center justify-center py-12 px-4">
+        <div className="max-w-md w-full">
+          <button 
+            onClick={() => setCurrentPage('landing')}
+            className="flex items-center text-gray-600 hover:text-gray-900 mb-8 transition-colors group"
+          >
+            <ArrowRight className="h-4 w-4 mr-2 rotate-180 group-hover:-translate-x-1 transition-transform" />
+            Вернуться на главную
+          </button>
+          
+          <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 p-8">
+            <div className="text-center mb-8">
+              <div className="flex items-center justify-center space-x-3 mb-6">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+                  <GraduationCap className="h-7 w-7 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-gray-900">EduPath</span>
+              </div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">Добро пожаловать</h2>
+              <p className="text-gray-600">Войдите в свой аккаунт</p>
+            </div>
+            
+            <form onSubmit={handleLogin} className="space-y-6">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  value={loginData.email}
+                  onChange={(e) => setLoginData({...loginData, email: e.target.value})}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                  required
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Пароль
+                </label>
+                <input
+                  type="password"
+                  value={loginData.password}
+                  onChange={(e) => setLoginData({...loginData, password: e.target.value})}
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition-all duration-300"
+                  required
+                />
+              </div>
+              
+              <button
+                type="submit"
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1"
+              >
+                Войти
+              </button>
+            </form>
+            
+            <div className="mt-6 text-center">
+              <span className="text-gray-600">Нет аккаунта? </span>
+              <button 
+                onClick={() => setCurrentPage('register')}
+                className="text-blue-600 hover:text-blue-700 font-semibold transition-colors"
+              >
+                Зарегистрироваться
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const ProfilePage = () => {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b-2 border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center py-4">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-700 rounded-lg flex items-center justify-center shadow-lg">
+                  <GraduationCap className="h-6 w-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-gray-900">EduPath</span>
+              </div>
+              
+              <div className="flex items-center space-x-4">
+                <span className="text-gray-700 font-medium">Привет, {user?.name?.split(' ')[0] || 'Студент'}!</span>
+                <button 
+                  onClick={() => {
+                    setUser(null);
+                    setCurrentPage('landing');
+                  }}
+                  className="text-gray-600 hover:text-gray-900 font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  Выйти
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="mb-8">
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+              Личный кабинет
+            </h1>
+            <p className="text-gray-600 text-lg">Управляйте своим профилем и документами</p>
+          </div>
+
+          {/* Статистика профиля */}
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {[
+              { title: "Профиль", value: "75%", subtitle: "Заполнен", icon: User, color: "blue" },
+              { title: "Документы", value: uploadedFiles.length.toString(), subtitle: "Загружено", icon: FileText, color: "green" },
+              { title: "Заявления", value: "0", subtitle: "Активных", icon: Target, color: "purple" }
+            ].map((stat, index) => {
+              const IconComponent = stat.icon;
+              const colorClasses = {
+                blue: 'from-blue-500 to-blue-600',
+                green: 'from-green-500 to-green-600',
+                purple: 'from-purple-500 to-purple-600'
+              };
+              
+              return (
+                <div key={index} className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-600 font-medium">{stat.title}</p>
+                      <p className="text-3xl font-bold text-gray-900 my-1">{stat.value}</p>
+                      <p className="text-xs text-gray-500">{stat.subtitle}</p>
+                    </div>
+                    <div className={`w-12 h-12 bg-gradient-to-br ${colorClasses[stat.color]} rounded-xl flex items-center justify-center shadow-lg`}>
+                      <IconComponent className="h-6 w-6 text-white" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Основные действия */}
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div 
+              onClick={() => setCurrentPage('upload-documents')}
+              className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 cursor-pointer hover:shadow-xl transition-all duration-300 group"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <Upload className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Загрузить документы</h3>
+              <p className="text-gray-600 mb-6 text-lg leading-relaxed">Загрузите академические справки, сертификаты и другие документы</p>
+              <div className="flex items-center text-blue-600 font-semibold">
+                <span>Перейти к загрузке</span>
+                <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 cursor-pointer hover:shadow-xl transition-all duration-300 group">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <TrendingUp className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Анализ профиля</h3>
+              <p className="text-gray-600 mb-6 text-lg leading-relaxed">Получите детальный анализ вашего профиля и рекомендации</p>
+              <div className="flex items-center text-green-600 font-semibold">
+                <span>Начать анализ</span>
+                <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </div>
+
+          {/* Быстрые ссылки */}
+          <div className="mt-8 bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+            <h3 className="text-xl font-bold text-gray-900 mb-6">Быстрые ссылки</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {[
+                "Гид по поступлению",
+                "Подготовка к TOEFL", 
+                "Образцы эссе",
+                "Календарь дедлайнов"
+              ].map((link, index) => (
+                <a key={index} href="#" className="text-blue-600 hover:text-blue-800 font-medium transition-colors hover:underline">
+                  {link}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const UploadDocumentsPage = () => {
+    const [dragOver, setDragOver] = useState(false);
+
+    const documentTypes = [
+      { id: 'transcript', name: 'Академическая справка', required: true },
+      { id: 'diploma', name: 'Диплом/Аттестат', required: true },
+      { id: 'toefl', name: 'Сертификат TOEFL/IELTS', required: false },
+      { id: 'gre', name: 'Сертификат GRE/GMAT', required: false },
+      { id: 'recommendation', name: 'Рекомендательные письма', required: false },
+      { id: 'essay', name: 'Мотивационное эссе', required: false },
+      { id: 'cv', name: 'Резюме', required: false },
+      { id: 'other', name: 'Другие документы', required: false }
+    ];
+
+    const handleFileUpload = (files, docType) => {
+      const newFiles = Array.from(files).map(file => ({
+        id: Date.now() + Math.random(),
+        name: file.name,
+        size: file.size,
+        type: docType,
+        uploadDate: new Date().toLocaleDateString()
+      }));
+      setUploadedFiles(prev => [...prev, ...newFiles]);
+    };
+
+    const handleDrop = (e) => {
+      e.preventDefault();
+      setDragOver(false);
+      const files = e.dataTransfer.files;
+      handleFileUpload(files, 'other');
+    };
+
+    const removeFile = (fileId) => {
+      setUploadedFiles(prev => prev.filter(file => file.id !== fileId));
+    };
+
+    return (
+      <div className="min-h-screen bg-gray-50">
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b-2 border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center py-4">
+              <div className="flex items-center space-x-4">
+                <button
+                  onClick={() => setCurrentPage('profile')}
+                  className="flex items-center text-gray-600 hover:text-gray-900 transition-colors group px-4 py-2 rounded-lg hover:bg-gray-50"
+                >
+                  <ArrowRight className="h-4 w-4 mr-2 rotate-180 group-hover:-translate-x-1 transition-transform" />
+                  Назад
+                </button>
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-purple-700 rounded-lg flex items-center justify-center">
+                    <GraduationCap className="h-5 w-5 text-white" />
+                  </div>
+                  <span className="text-xl font-bold text-gray-900">EduPath</span>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-4">
+                <span className="text-gray-700 font-medium">Привет, {user?.name?.split(' ')[0] || 'Студент'}!</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="mb-8">
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">Загрузка документов</h1>
+            <p className="text-gray-600 text-lg">Загрузите необходимые документы для анализа профиля и подачи заявлений</p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Список типов документов */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sticky top-8">
+                <h2 className="text-xl font-bold text-gray-900 mb-6">Типы документов</h2>
+                <div className="space-y-3">
+                  {documentTypes.map((docType) => (
+                    <div key={docType.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                      <div>
+                        <div className="font-semibold text-gray-900">{docType.name}</div>
+                        <div className="text-xs text-gray-500">
+                          {docType.required ? 'Обязательно' : 'Опционально'}
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        {docType.required && (
+                          <span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full font-semibold">*</span>
+                        )}
+                        <label htmlFor={`file-${docType.id}`} className="cursor-pointer">
+                          <div className="w-8 h-8 bg-blue-100 hover:bg-blue-200 rounded-lg flex items-center justify-center transition-colors">
+                            <Upload className="h-4 w-4 text-blue-600" />
+                          </div>
+                        </label>
+                        <input
+                          id={`file-${docType.id}`}
+                          type="file"
+                          multiple
+                          accept=".pdf,.doc,.docx,.jpg,.png"
+                          className="hidden"
+                          onChange={(e) => handleFileUpload(e.target.files, docType.id)}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Зона загрузки и список файлов */}
+            <div className="lg:col-span-2 space-y-6">
+              {/* Drag & Drop зона */}
+              <div 
+                className={`border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-300 ${
+                  dragOver ? 'border-blue-500 bg-blue-50' : 'border-gray-300 bg-white'
+                }`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragOver(true);
+                }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={handleDrop}
+              >
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                  <Upload className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  Перетащите файлы сюда или нажмите для выбора
+                </h3>
+                <p className="text-gray-600 mb-6 text-lg">
+                  Поддерживаются форматы: PDF, DOC, DOCX, JPG, PNG (макс. 10 МБ)
+                </p>
+                <label htmlFor="file-upload" className="cursor-pointer">
+                  <span className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 inline-block shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Выбрать файлы
+                  </span>
+                </label>
+                <input
+                  id="file-upload"
+                  type="file"
+                  multiple
+                  accept=".pdf,.doc,.docx,.jpg,.png"
+                  className="hidden"
+                  onChange={(e) => handleFileUpload(e.target.files, 'other')}
+                />
+              </div>
+
+              {/* Список загруженных файлов */}
+              <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-xl font-bold text-gray-900">Загруженные файлы</h2>
+                  <div className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold">
+                    {uploadedFiles.length} файлов
+                  </div>
+                </div>
+                
+                {uploadedFiles.length === 0 ? (
+                  <div className="text-center py-12">
+                    <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                      <FileText className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <p className="text-gray-500 text-lg">Файлы еще не загружены</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {uploadedFiles.map((file) => (
+                      <div key={file.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <FileText className="h-6 w-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <div className="font-semibold text-gray-900">{file.name}</div>
+                            <div className="text-sm text-gray-500">
+                              {documentTypes.find(dt => dt.id === file.type)?.name || 'Другое'} • 
+                              {(file.size / 1024 / 1024).toFixed(1)} МБ • 
+                              {file.uploadDate}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <button className="w-8 h-8 bg-blue-100 hover:bg-blue-200 rounded-lg flex items-center justify-center transition-colors">
+                            <Eye className="h-4 w-4 text-blue-600" />
+                          </button>
+                          <button className="w-8 h-8 bg-green-100 hover:bg-green-200 rounded-lg flex items-center justify-center transition-colors">
+                            <Download className="h-4 w-4 text-green-600" />
+                          </button>
+                          <button 
+                            onClick={() => removeFile(file.id)}
+                            className="w-8 h-8 bg-red-100 hover:bg-red-200 rounded-lg flex items-center justify-center transition-colors"
+                          >
+                            <X className="h-4 w-4 text-red-600" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Кнопки действий */}
+              {uploadedFiles.length > 0 && (
+                <div className="flex justify-end space-x-4">
+                  <button className="px-8 py-3 border-2 border-gray-300 rounded-xl text-gray-700 font-semibold hover:bg-gray-50 transition-colors">
+                    Сохранить как черновик
+                  </button>
+                  <button className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Отправить на анализ
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderCurrentPage = () => {
+    switch(currentPage) {
+      case 'landing':
+        return <LandingPage />;
+      case 'register':
+        return <RegisterPage />;
+      case 'login':
+        return <LoginPage />;
+      case 'profile':
+        return <ProfilePage />;
+      case 'upload-documents':
+        return <UploadDocumentsPage />;
+      default:
+        return <LandingPage />;
+    }
+  };
+
+  return (
+    <div className="font-sans">
+      <style jsx>{`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
+      {renderCurrentPage()}
+    </div>
+  );
+};
+
+export default EduPathApp;
